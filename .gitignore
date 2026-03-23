@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Angular build output
+dist/
+.angular/
+
+# Environment files with real keys (never commit these)
+# src/environments/environment.prod.ts  ← keep this commented so CI can write it
+# src/environments/environment.ts       ← commit with placeholder values only
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db

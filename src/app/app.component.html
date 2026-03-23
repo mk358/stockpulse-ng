@@ -1,0 +1,80 @@
+<div class="app-shell" [class.sidebar-open]="sidebarOpen()">
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" (click)="overlayClick()"></div>
+
+    <!-- ░░ SIDEBAR ░░ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-mark">📦</span>
+        <span class="logo-text">Stock<em>Pulse</em></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" (click)="closeMobile()">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link" routerLink="/inventory" routerLinkActive="active" (click)="closeMobile()">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-8-2h4v2h-4V5z"/></svg>
+          Inventory
+        </a>
+        <a class="nav-link" routerLink="/stockouts" routerLinkActive="active" (click)="closeMobile()">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          Stock-Outs
+          @if(outOfStockCount() > 0) {
+            <span class="nav-badge">{{ outOfStockCount() }}</span>
+          }
+        </a>
+        <a class="nav-link" routerLink="/movements" routerLinkActive="active" (click)="closeMobile()">
+          <svg viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+          Movements
+        </a>
+        <a class="nav-link" routerLink="/reports" routerLinkActive="active" (click)="closeMobile()">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-indicator">
+          <span class="live-pulse"></span>
+          <span class="live-text">Firebase Live</span>
+        </div>
+        <div class="footer-sub">Real-time sync enabled</div>
+      </div>
+    </aside>
+
+    <!-- ░░ MAIN ░░ -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="hamburger" (click)="hamClick()">
+          <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+        <div class="topbar-brand">StockPulse</div>
+        <div class="topbar-right">
+          <div class="firebase-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="#FFA000" d="M5.042 17.979l.403-3.507L4.5 9.54l1.463-2.604 2.079 7.04-3 4z"/><path fill="#F57F17" d="M12 17.979l-6.958-4L8.042 9.54 12 6.96v11.019z"/><path fill="#FFCA28" d="M12 17.979l6.958-4L16.5 9.54l-1.463-2.604L12 6.96v11.019z"/></svg>
+            Firebase
+          </div>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="page-content">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+
+  <!-- ░░ TOAST ░░ -->
+  <div class="toast-stack">
+    @for(toast of toastService.toasts(); track toast.id) {
+      <div class="toast toast-{{ toast.type }}">
+        <span class="toast-icon">{{ toastIcon(toast.type) }}</span>
+        {{ toast.message }}
+        <button class="toast-close" (click)="toastService.remove(toast.id)">✕</button>
+      </div>
+    }
+  </div>
